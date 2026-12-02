@@ -52,7 +52,7 @@
         </div>
       </div>
       <div class="govuk-tabs" data-module="govuk-tabs">
-        <div class="govuk-tabs__list">
+        <ul class="govuk-tabs__list">
           <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
             <a class="govuk-tabs__tab" href="#contact-details">
               Contact details
@@ -80,7 +80,7 @@
               Linked prisoners ({{ linkedPrisonersCount }})
             </a>
           </li>
-        </div>
+        </ul>
 
         <div class="govuk-tabs__panel govuk-!-static-padding-top-7" id="contact-details">
           {%- include "./contactDetailsTab.njk" -%}
@@ -90,7 +90,7 @@
         </div>
         {% if professionalInformationTabEnabled %}
         <div class="govuk-tabs__panel govuk-!-static-padding-top-7" id="professional-information">
-          {%- include "./professionalInformationTab.njk" -%}
+          {%- include "partials/contactDetails/professionalInformationContent.njk" -%}
         </div>
         {% endif %}
         <div class="govuk-tabs__panel govuk-!-static-padding-top-7 govuk-tabs__panel--hidden"

@@ -8,7 +8,6 @@
 {% from "partials/contactMethods/phoneNumbersCard.njk" import phoneNumbersCard %}
 {% from "partials/contactMethods/emailAddressesCard.njk" import emailAddressesCard %}
 {% from "partials/contactMethods/contactAddressCard.njk" import contactAddressCard %}
-{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
 
 {% macro matchContactContent(opts) %}
 
@@ -95,56 +94,7 @@
         </div>
         {% if professionalInformationTabEnabled %}
         <div class="govuk-tabs__panel govuk-!-static-padding-top-7" id="professional-information">
-          <div class="govuk-!-width-two-thirds">
-            <h1 class="govuk-heading-l">Professional information</h1>
-            {% if contact.employments.length %}
-              {% for employment in contact.employments %}
-                {{ govukSummaryList({
-                  card: {
-                    title: {
-                      text: ("Active employer: " if employment.isActive else "Past employer: ") + employment.employer.organisationName
-                    }
-                  },
-                  rows: [
-                    {
-                      key: {
-                      text: "Employer name"
-                    },
-                      value: {
-                      text: employment.employer.organisationName
-                    }
-                    },
-                    {
-                      key: {
-                      text: "Employer’s primary address"
-                    },
-                      value: {
-                      html: (employment.employer | addressToLines or 'Not provided') | escape | nl2br
-                    }
-                    },
-                    {
-                      key: {
-                      text: "Business phone number at primary address"
-                    },
-                      value: {
-                      text: employment.employer | formatBusinessPhoneNumber or "Not provided"
-                    }
-                    },
-                    {
-                      key: {
-                      text: "Employment status"
-                    },
-                      value: {
-                      text: "Active" if employment.isActive else "Inactive"
-                    }
-                    }
-                  ]
-                }) }}
-              {% endfor %}
-            {% else %}
-              <p class="govuk-body">No employers recorded.</p>
-            {% endif %}
-          </div>
+          {%- include "partials/contactDetails/professionalInformationContent.njk" -%}
         </div>
         {% endif %}
         <div class="govuk-tabs__panel govuk-!-static-padding-top-7 govuk-tabs__panel--hidden" data-qa="restrictions-result-message" id="restrictions">
