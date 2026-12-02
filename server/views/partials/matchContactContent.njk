@@ -34,11 +34,13 @@
               Contact methods
             </a>
           </li>
+          {% if professionalInformationTabEnabled %}
           <li class="govuk-tabs__list-item">
             <a class="govuk-tabs__tab" href="#professional-information">
               Professional information
             </a>
           </li>
+          {% endif %}
           <li class="govuk-tabs__list-item">
             <a class="govuk-tabs__tab restrictions-tab-title" href="#restrictions">
               Restrictions ({{ globalRestrictions.length }})
@@ -91,6 +93,7 @@
             {% endif %}
           </div>
         </div>
+        {% if professionalInformationTabEnabled %}
         <div class="govuk-tabs__panel govuk-!-static-padding-top-7" id="professional-information">
           <div class="govuk-!-width-two-thirds">
             <h1 class="govuk-heading-l">Professional information</h1>
@@ -143,6 +146,7 @@
             {% endif %}
           </div>
         </div>
+        {% endif %}
         <div class="govuk-tabs__panel govuk-!-static-padding-top-7 govuk-tabs__panel--hidden" data-qa="restrictions-result-message" id="restrictions">
           <h1 class="govuk-heading-l">Restrictions</h1>
           {{ restrictionsTable( {

@@ -64,6 +64,7 @@ export default function nunjucksSetup(app: express.Express): void {
   })
 
   app.locals.linkedPrisonersConfirmationThreshold = config.linkedPrisonersConfirmationThreshold
+  app.locals.professionalInformationTabEnabled = config.feature.professionalInformationTabEnabled
 
   const njkEnv = nunjucks.configure(
     [

@@ -243,9 +243,8 @@ context('Contact confirmation', () => {
     Page.verifyOnPage(ContactMatchPage, 'Existing Contact', 'John Smith')
       .verifyShowsTabTitleAs('Contact details', 0)
       .verifyShowsTabTitleAs('Contact methods', 1)
-      .verifyShowsTabTitleAs('Professional information', 2)
-      .verifyShowsTabTitleAs('Restrictions', 3)
-      .verifyShowsTabTitleAs('Linked prisoners', 4)
+      .verifyShowsTabTitleAs('Restrictions', 2)
+      .verifyShowsTabTitleAs('Linked prisoners', 3)
   })
 
   it('should navigate back to search contact when "No, this is not the right person" is selected ', () => {

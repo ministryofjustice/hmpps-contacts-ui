@@ -26,6 +26,16 @@ jest.mock('../../../services/prisonerSearchService')
 jest.mock('../../../services/contactsService')
 jest.mock('../../../services/referenceDataService')
 jest.mock('../../../services/restrictionsService')
+jest.mock('../../../config', () => {
+  const actualConfig = jest.requireActual('../../../config')
+  return {
+    ...actualConfig.default,
+    feature: {
+      ...actualConfig.default.feature,
+      professionalInformationTabEnabled: true,
+    },
+  }
+})
 
 const auditService = MockedService.AuditService()
 const prisonerSearchService = MockedService.PrisonerSearchService()

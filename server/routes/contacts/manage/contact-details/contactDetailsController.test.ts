@@ -33,6 +33,7 @@ jest.mock('../../../../config', () => {
     feature: {
       ...actualConfig.default.feature,
       relationshipApprovedByEnabled: 'true',
+      professionalInformationTabEnabled: true,
     },
   }
 })

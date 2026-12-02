@@ -52,7 +52,7 @@
         </div>
       </div>
       <div class="govuk-tabs" data-module="govuk-tabs">
-        <ul class="govuk-tabs__list">
+        <div class="govuk-tabs__list">
           <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
             <a class="govuk-tabs__tab" href="#contact-details">
               Contact details
@@ -63,11 +63,13 @@
               Contact methods
             </a>
           </li>
+          {% if professionalInformationTabEnabled %}
           <li class="govuk-tabs__list-item">
             <a class="govuk-tabs__tab" href="#professional-information">
               Professional information
             </a>
           </li>
+          {% endif %}
           <li class="govuk-tabs__list-item">
             <a class="govuk-tabs__tab restrictions-tab-title" href="#restrictions">
               Restrictions ({{ contactGlobalRestrictions.length + prisonerContactRestrictions.length + prisonerRestrictions.length}})
@@ -78,7 +80,7 @@
               Linked prisoners ({{ linkedPrisonersCount }})
             </a>
           </li>
-        </ul>
+        </div>
 
         <div class="govuk-tabs__panel govuk-!-static-padding-top-7" id="contact-details">
           {%- include "./contactDetailsTab.njk" -%}
@@ -86,9 +88,11 @@
         <div class="govuk-tabs__panel govuk-!-static-padding-top-7" id="contact-methods">
           {%- include "./contactMethodsTab.njk" -%}
         </div>
+        {% if professionalInformationTabEnabled %}
         <div class="govuk-tabs__panel govuk-!-static-padding-top-7" id="professional-information">
           {%- include "./professionalInformationTab.njk" -%}
         </div>
+        {% endif %}
         <div class="govuk-tabs__panel govuk-!-static-padding-top-7 govuk-tabs__panel--hidden"
             data-qa="restrictions-result-message" id="restrictions">
           {%- include "./restrictionsTab.njk" -%}
