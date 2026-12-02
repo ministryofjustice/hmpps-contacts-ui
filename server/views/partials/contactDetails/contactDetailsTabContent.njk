@@ -1,0 +1,10 @@
+{% from "partials/contactDetails/personalInformationCard.njk" import personalInformationCard %}
+{% from "partials/contactDetails/identityDocumentationCard.njk" import identityDocumentationCard %}
+{% from "partials/contactDetails/additionalInformationCard.njk" import additionalInformationCard %}
+
+<div class="govuk-!-width-two-thirds">
+  <h1 class="govuk-heading-l">Contact details</h1>
+  {{ personalInformationCard({ contact: contact, showActions: false }) }}
+  {{ identityDocumentationCard({ contact: contact, showActions: false }) }}
+  {{ additionalInformationCard({ contact: contact, showActions: false }) }}
+</div>
