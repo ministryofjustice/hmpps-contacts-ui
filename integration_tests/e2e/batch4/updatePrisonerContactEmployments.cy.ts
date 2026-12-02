@@ -109,12 +109,9 @@ context('Update Prisoner Contact Employments', () => {
       },
     })
     cy.signIn({
-      startUrl: `/prisoner/${prisonerNumber}/contacts/manage/${contactId}/relationship/${prisonerContactId}`,
+      startUrl: `/prisoner/${prisonerNumber}/contacts/manage/${contactId}/relationship/${prisonerContactId}/update-employments`,
     })
-    Page.verifyOnPage(ManageContactDetailsPage, 'First Middle Names Last') //
-      .clickProfessionalInformationTab()
-      .verifyOnProfessionalInformationTab()
-      .clickEditEmployers()
+    Page.verifyOnPage(UpdateEmploymentsPage)
   })
 
   it('can add/update/delete employments', () => {
@@ -214,7 +211,7 @@ context('Update Prisoner Contact Employments', () => {
     Page.verifyOnPage(PageNotFoundPage)
   })
 
-  it('Cancel goes to manage contacts professional information tab', () => {
+  it('Cancel goes to manage contact details', () => {
     Page.verifyOnPage(UpdateEmploymentsPage) //
       .cancelTo(ManageContactDetailsPage, 'First Middle Names Last')
   })
