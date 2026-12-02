@@ -1010,11 +1010,23 @@ describe('Contact details', () => {
 
   describe('employments', () => {
     beforeEach(() => {
+      app.locals.professionalInformationTabEnabled = true
       restrictionsService.getRelationshipAndGlobalRestrictions.mockResolvedValue({
         prisonerContactRestrictions: [],
         contactGlobalRestrictions: [],
       })
     })
+    it('should not render professional information tab when the feature is disabled', async () => {
+      app.locals.professionalInformationTabEnabled = false
+      contactsService.getContact.mockResolvedValue(TestData.contact())
+
+      const response = await request(app).get(`/contacts/view/22/${journeyId}`)
+      const $ = cheerio.load(response.text)
+
+      expect($('a[href="#professional-information"]')).toHaveLength(0)
+      expect($('#professional-information')).toHaveLength(0)
+    })
+
     it('should render professional information tab with no employment record', async () => {
       // Given
       contactsService.getContact.mockResolvedValue(TestData.contact())

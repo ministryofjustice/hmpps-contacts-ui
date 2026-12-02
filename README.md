@@ -59,6 +59,38 @@ Or run tests with the cypress UI:
 
 `npm run int-test-ui`
 
+## Feature flags
+
+### Professional information tab
+
+Set `FEATURE_PROFESSIONAL_INFORMATION_TAB_ENABLED=true` to enable the Professional information tab.
+
+The flag defaults to `false`. It controls whether professional information, including a contact's employer
+records and employment status, is shown in:
+
+* the manage contact details page
+* the direct contact view
+* contact matching pages
+
+Set the environment variable to `false`, or leave it unset, to hide the tab and its content. The value is matched
+as lowercase `true`; other values disable the feature. The setting can also be changed in `feature.env` for local
+integration-test runs.
+
+### Other feature and service toggles
+
+| Variable | Default / example | Purpose |
+| --- | --- | --- |
+| `FEATURE_CHANGE_CONTACT_NAME_ENABLE_DATE` | `2023-11-01` in `feature.env` | ISO date from which contact name-change history can be shown. The change-history cards remain available, and this value also controls the warning that changes before the date are not shown. |
+| `AUDIT_ENABLED` | `false` | Enables audit event publishing. When enabled, audit queue settings must be supplied. |
+| `REDIS_ENABLED` | `false` | Enables Redis-backed sessions and token caching. When disabled, the app uses local/in-memory behavior where configured. |
+| `REDIS_TLS_ENABLED` | `false` | Enables TLS for the Redis connection. |
+| `TOKEN_VERIFICATION_ENABLED` | `false` | Enables token verification for requests. |
+| `COMMON_COMPONENTS_ENABLED` | `true` in deployed environments | Enables shared DPS/common component integration used by the UI. |
+
+Boolean toggles such as `AUDIT_ENABLED`, `REDIS_ENABLED`, `REDIS_TLS_ENABLED`, and `TOKEN_VERIFICATION_ENABLED`
+are enabled only when the environment variable is exactly lowercase `true`. Keep the values consistent across
+`feature.env`, Helm environment settings, and the deployment environment for the target environment.
+
 ## Generating types
 You can re-generate the hmpps-contacts-api types with
 

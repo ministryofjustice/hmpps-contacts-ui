@@ -1071,9 +1071,21 @@ describe('Contact details', () => {
 
   describe('employments', () => {
     beforeEach(() => {
+      app.locals.professionalInformationTabEnabled = true
       prisonerSearchService.getByPrisonerNumber.mockResolvedValue(TestData.prisoner())
       existingJourney.mode = 'EXISTING'
     })
+    it('should not render professional information tab when the feature is disabled', async () => {
+      app.locals.professionalInformationTabEnabled = false
+      contactsService.getContact.mockResolvedValue(TestData.contact())
+
+      const response = await request(app).get(`/prisoner/${prisonerNumber}/contacts/add/match/22/${journeyId}`)
+      const $ = cheerio.load(response.text)
+
+      expect($('a[href="#professional-information"]')).toHaveLength(0)
+      expect($('#professional-information')).toHaveLength(0)
+    })
+
     it('should render professional information tab with no employment record', async () => {
       // Given
       contactsService.getContact.mockResolvedValue(TestData.contact())
