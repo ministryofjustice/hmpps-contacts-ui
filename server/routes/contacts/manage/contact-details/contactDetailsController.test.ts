@@ -33,6 +33,7 @@ jest.mock('../../../../config', () => {
     feature: {
       ...actualConfig.default.feature,
       relationshipApprovedByEnabled: 'true',
+      professionalInformationTabEnabled: true,
     },
   }
 })
@@ -277,12 +278,24 @@ describe('GET /contacts/manage/:contactId/relationship/:prisonerContactId', () =
 
   describe('Restrictions', () => {
     beforeEach(() => {
+      app.locals.professionalInformationTabEnabled = true
       prisonerSearchService.getByPrisonerNumber.mockResolvedValue(TestData.prisoner())
       contactsService.searchContact.mockResolvedValue({ content: [TestData.contactSearchResultItem()] })
       contactsService.getContact.mockResolvedValue(
         TestData.contact({ firstName: 'First', middleNames: 'Middle Names', lastName: 'Last' }),
       )
       contactsService.getPrisonerContactRelationship.mockResolvedValue(TestData.prisonerContactRelationship())
+    })
+
+    it('should not render professional information tab when the feature is disabled', async () => {
+      app.locals.professionalInformationTabEnabled = false
+      contactsService.getContact.mockResolvedValue(TestData.contact())
+
+      const response = await request(app).get(`/prisoner/${prisonerNumber}/contacts/manage/1/relationship/99`)
+      const $ = cheerio.load(response.text)
+
+      expect($('a[href="#professional-information"]')).toHaveLength(0)
+      expect($('#professional-information')).toHaveLength(0)
     })
 
     it('should render restrictions tab with relationship ,global contact and global prisoner restrictions', async () => {
@@ -666,9 +679,7 @@ describe('GET /contacts/manage/:contactId/relationship/:prisonerContactId', () =
 
       // Then
       const $ = cheerio.load(response.text)
-      expect($('h1:contains("Professional information")').parent().parent().next().text()).toContain(
-        'No employers recorded.',
-      )
+      expect($('#professional-information').text()).toContain('No employers recorded.')
       expect($('a:contains("Edit employers")').attr('href')).toEqual(
         '/prisoner/A1234BC/contacts/manage/1/relationship/99/update-employments',
       )

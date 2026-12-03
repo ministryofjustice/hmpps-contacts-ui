@@ -144,5 +144,7 @@ export default {
   // The number of linked prisoners that will trigger a confirmation page when editing a contact
   linkedPrisonersConfirmationThreshold: Number(get('LINKED_PRISONERS_CONFIRMATION_THRESHOLD', 20)),
 
-  feature: {},
+  feature: {
+    professionalInformationTabEnabled: get('FEATURE_PROFESSIONAL_INFORMATION_TAB_ENABLED', 'false') === 'true',
+  },
 }

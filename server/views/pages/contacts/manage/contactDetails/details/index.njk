@@ -63,11 +63,13 @@
               Contact methods
             </a>
           </li>
+          {% if professionalInformationTabEnabled %}
           <li class="govuk-tabs__list-item">
             <a class="govuk-tabs__tab" href="#professional-information">
               Professional information
             </a>
           </li>
+          {% endif %}
           <li class="govuk-tabs__list-item">
             <a class="govuk-tabs__tab restrictions-tab-title" href="#restrictions">
               Restrictions ({{ contactGlobalRestrictions.length + prisonerContactRestrictions.length + prisonerRestrictions.length}})
@@ -86,9 +88,11 @@
         <div class="govuk-tabs__panel govuk-!-static-padding-top-7" id="contact-methods">
           {%- include "./contactMethodsTab.njk" -%}
         </div>
+        {% if professionalInformationTabEnabled %}
         <div class="govuk-tabs__panel govuk-!-static-padding-top-7" id="professional-information">
-          {%- include "./professionalInformationTab.njk" -%}
+          {%- include "partials/contactDetails/professionalInformationContent.njk" -%}
         </div>
+        {% endif %}
         <div class="govuk-tabs__panel govuk-!-static-padding-top-7 govuk-tabs__panel--hidden"
             data-qa="restrictions-result-message" id="restrictions">
           {%- include "./restrictionsTab.njk" -%}

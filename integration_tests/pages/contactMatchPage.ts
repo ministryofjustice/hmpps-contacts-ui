@@ -8,8 +8,8 @@ export default class ContactMatchPage extends Page {
     super(`Check and confirm if you want to link contact ${contactName} to prisoner ${prisonerName}`)
   }
 
-  verifyShowsTabTitleAs(expected: string, index: number): ContactMatchPage {
-    this.contactTab(index).should('contain.text', expected)
+  verifyShowsTabTitleAs(expected: string, tabId: string): ContactMatchPage {
+    cy.get(`#tab_${tabId}`).should('contain.text', expected)
     return this
   }
 
@@ -72,8 +72,6 @@ export default class ContactMatchPage extends Page {
     cy.get('.linked-prisoners-table > tbody > tr').eq(rowNumber)
 
   private getRestrictionCard = (): PageElement => cy.get('[data-qa="restrictions-result-message"]')
-
-  private contactTab = (elementNumber: number): PageElement => cy.get(`.govuk-tabs__tab:eq(${elementNumber})`)
 
   private checkRadio = (elementNumber: number): PageElement => cy.get('[type="radio"]').eq(elementNumber)
 }
